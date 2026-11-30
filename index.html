@@ -80,7 +80,7 @@ footer{background:#111318;color:#D9D6CE;margin-top:30px}
 <script>
 (()=>{
 // Identité publique de l’agence (clés + boîte de réception), générée par l’espace gérant. Collez l’objet JSON à la place de null.
-const AGENCE=null;
+const AGENCE={"s":{"crv":"P-256","ext":true,"key_ops":["verify"],"kty":"EC","x":"kevL1w4j_2s_g0qhZUe54jyG4X6wkkl9z9-tu4Rr7z4","y":"_5MPguMPvnrNEqtTLDLEV1R0MWThM75eJXkJOGUza08"},"e":{"crv":"P-256","ext":true,"key_ops":[],"kty":"EC","x":"Q8ixUx9CENGci1XlfRD_8voFMsEgXvMCmeuvi2cNP08","y":"Byw6OX2ZLcKs1PYT6hZCRSL_u7EHSJQ_tAXImyCUIjQ"},"t":"bgs-zdYy435Zuxxaax7x"};
 const FLEET_URL="fleet.json";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],pad=n=>String(n).padStart(2,"0");
 const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
