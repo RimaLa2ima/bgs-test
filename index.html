@@ -176,7 +176,7 @@ document.addEventListener("input",ev=>{const t=ev.target;if(t.dataset.f)S.f[t.da
 $("#cur").onchange=ev=>{S.cur=ev.target.value;grid();fleet();mine();if($("#drawer").classList.contains("open"))draw()};
 
 // Identité publique de l’agence (clés de vérification et de chiffrement + boîte de réception). Collez l’objet JSON à la place de null.
-const AGENCE=null;
+const AGENCE={"s":{"crv":"P-256","ext":true,"key_ops":["verify"],"kty":"EC","x":"dMy3CDZBiPVZtmVY-2GC22fXZLkfDASrsZV7ZbmT2js","y":"sIYm7MAQWgBlHHIqfegv0gdFq0oa9sBOlEUOtz-Z26w"},"e":{"crv":"P-256","ext":true,"key_ops":[],"kty":"EC","x":"85GF5Fj1ypI1B2_e8pjLGYTc4kpzbVhLhV5w0dobqh0","y":"ID9hCOyH-yjl0pU4mk17hNBgKQJR2xks8KEGeMozObk"},"t":"bgs-LbRpVZ70Vhui8EQf"};
 const FLEET_URL="fleet.json";
 const b6=u=>{let s="";const a=new Uint8Array(u);for(let i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)};
 // enveloppe scellée : ECDH éphémère + AES-GCM (seul le gérant peut lire) + preuve de travail anti-spam (16 bits)
