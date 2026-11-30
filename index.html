@@ -1,203 +1,217 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' data: https://images.unsplash.com;connect-src 'self' https://ntfy.sh;base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' data: https:;connect-src 'self' https://ntfy.sh;base-uri 'none';form-action 'none'">
 <title>BGS Cars — Location de voitures</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F8F7F4;--ink:#111318;--mu:#6B6F76;--bd:#E7E3DA;--gold:#B68D3E;box-sizing:border-box}
-*{box-sizing:border-box;font-style:normal!important}
+:root{--bg:#F8F7F4;--ink:#111318;--mu:#6B6F76;--bd:#E7E3DA;--gold:#B68D3E}
+*{box-sizing:border-box;font-style:normal!important}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif}
-.w{max-width:1200px;margin:0 auto;padding:0 16px}
-.serif{font-family:'Cormorant Garamond',Georgia,serif}
-.card{background:#fff;border:1px solid var(--bd);border-radius:12px}
+.w{max-width:1200px;margin:0 auto;padding:0 16px}.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px}.pd{padding:16px}
 .mu{color:var(--mu)}.gold{color:var(--gold)}.xs{font-size:12px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
-.btn{background:var(--gold);color:#fff;font-weight:600;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}.btn:hover{background:#9e7a33}
-.btn2{background:#fff;color:var(--ink);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;cursor:pointer}.btn2:hover{border-color:var(--gold)}
-input,select{width:100%;background:#fff;border:1px solid var(--bd);border-radius:8px;padding:9px 10px;color:var(--ink);font:inherit}
+.btn{background:var(--gold);color:#fff;font-weight:600;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}.btn:hover{background:#9e7a33}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn2{background:#fff;color:var(--ink);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;cursor:pointer}.btn2:hover{border-color:var(--gold)}.btn2:disabled{opacity:.45;cursor:not-allowed}
+input,select{width:100%;min-width:0;background:#fff;border:1px solid var(--bd);border-radius:8px;padding:9px 10px;color:var(--ink);font:inherit}
 input:focus,select:focus{outline:2px solid rgba(182,141,62,.35);border-color:var(--gold)}
 label{display:block;font-size:11px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
 .b{font-size:11px;padding:3px 9px;border-radius:99px;font-weight:600;white-space:nowrap;display:inline-block}
-.g{background:#DDF4E6;color:#136B3A}.a{background:#FDEFC9;color:#8A5A00}.r{background:#FBDDDD;color:#A12222}.bl{background:#DDEAFB;color:#1D4F9C}
+.g{background:#DDF4E6;color:#136B3A}.a{background:#FDEFC9;color:#8A5A00}.r{background:#FBDDDD;color:#A12222}.bl{background:#DDEAFB;color:#1D4F9C}.gy{background:#ECEAE4;color:#55585e}
 header{background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)}
-.tab{padding:8px 14px;border-radius:99px;cursor:pointer;color:var(--mu);font-weight:500;white-space:nowrap}.tab.on{background:var(--ink);color:#fff}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;flex-wrap:wrap}
+nav{display:flex;gap:4px}.tab{padding:8px 14px;border-radius:99px;cursor:pointer;color:var(--mu);font-weight:500;white-space:nowrap;flex:0 0 auto}.tab.on{background:var(--ink);color:#fff}
 .hero{position:relative;min-height:380px;background:#222 center/cover;color:#fff;display:flex;align-items:flex-end}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,19,24,.85),rgba(17,19,24,.2))}
 .hero>div{position:relative;padding:48px 16px 70px}
 .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:5px 12px;font-size:12px}
-.bar{display:grid;gap:10px;padding:14px;margin-top:-44px;position:relative;z-index:5;box-shadow:0 8px 28px rgba(17,19,24,.1);grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.bar{display:grid;gap:10px;padding:14px;margin-top:-44px;position:relative;z-index:5;box-shadow:0 8px 28px rgba(17,19,24,.1);grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end}
+.dt{grid-column:span 2}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:600px){.dt{grid-column:auto}}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
-.ph{height:180px;background:#E9E5DA;position:relative;border-radius:12px 12px 0 0;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph .nm{font:600 34px 'Cormorant Garamond',serif;color:var(--gold)}
+.ph{height:170px;background:radial-gradient(circle at 30% 20%,#efe9da,#d9d2bf);position:relative;border-radius:12px 12px 0 0;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph .nm{font:600 28px 'Cormorant Garamond',serif;color:var(--gold)}
 .ph .b{position:absolute;top:10px;left:10px;z-index:2}
 .price{background:var(--bg);border-radius:8px;padding:8px;flex:1}
-.cell{height:26px;border-radius:4px;font-size:10px;display:flex;align-items:center;justify-content:center}
-.free{background:#DDF4E6;color:#136B3A;cursor:pointer}.free:hover{outline:2px solid var(--gold)}.res{background:#FBDDDD;color:#A12222}.prep{background:#FDEFC9;color:#8A5A00}
-.gr{display:grid;gap:4px;margin-bottom:4px;align-items:center;grid-template-columns:210px repeat(14,1fr)}
-table{width:100%;border-collapse:collapse}th{font-size:11px;color:var(--mu);text-align:left;text-transform:uppercase}td,th{padding:8px 6px;border-top:1px solid var(--bd)}
-#drawer{position:fixed;top:0;right:0;height:100%;width:min(480px,100%);background:#fff;border-left:1px solid var(--bd);transform:translateX(105%);transition:.25s;z-index:50;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.12)}
-#drawer.open{transform:none}.p{padding:16px}
 .opt{border:1px solid var(--bd);border-radius:10px;padding:10px;cursor:pointer;margin-bottom:8px}.opt.on{border-color:var(--gold);background:#FBF6EA}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#pa{display:none}
-@media print{body>*:not(#pa){display:none!important}#pa{display:block;padding:24px;font-family:Inter,sans-serif}#pa td{padding:6px}}
-[hidden]{display:none!important}.dt{grid-column:span 2}@media(max-width:600px){.dt{grid-column:auto}}
-#ag{position:fixed;inset:0;background:var(--bg);z-index:60;overflow:auto}#lgm{position:fixed;inset:0;background:rgba(17,19,24,.6);z-index:70;display:flex;align-items:center;justify-content:center}
-.lk{background:none;border:0;color:#8d9097;font-size:12px;cursor:pointer;padding:0}.lk:hover{color:#fff}
-</style></head>
-<body>
-<header><div class="w row sp" style="padding-top:8px;padding-bottom:8px">
-<div class="row" style="flex-wrap:nowrap"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAB4AHgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD40ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACigcnArQsNMke6H2yOSC3RTJKxGDtHUD3PT8aAM+itQ6y6O32aztIY8/IojyQOwznJ+tKPEGoDgGID2X/AOvSHoZVFap168bh4bV/96LP9atwppd1bnWLq1MUcA2TQRHYs8pPyhf7uRktjpjjrRcLHP0VsHWbZCfs+iWKL2Drvx+Jpf8AhIJMY/svS8f9ewo1DQxqK2P7agfibRtPYd9kew/mKmMGklU1mOFltAWV7QsW2zDlVLddrDnPsRRcLGDRWodbuQxKW1pHk5wkW0D8AaU69fn/AJ5fkf8AGjUNDKorSOszswL21pJjs8eQf1pt9ZB5I57CJ2gnXcqjkoe6/gaLhYz6KVlZGKspVgcEEYIopiJLPzftUXkHEocFD6HPBrpr86hDbJaR6d5kMg3zlIclmIBDBewxjHHP8sDRVL6lEgXdkNxnH8Jrpxq/iaG2R7XYjZwUaJGA+m7IH4VEr30LjaxzzLqIuGiisldhzhbNScfTbUwg8QY40qb/AMFy/wDxFdLBqGp6hYxz39xcGYyyLNtHdQCMKOPu4AA9KuWWt20NqYH0/UpcgjebM5HAHHPtn6k0nJroPlXc53QIrt7yWC+g+yF9oMm3yJFABOAABkYOT07c9Ks+IYYn06NltG8qN5JNglKlmJyxYFcg4HHbaD6HJNdq2oiWO0nmked8RyLsJXYgKlT+YOe1JqpvpVh8nTb2BY5PMZjErl25xnBAxyePc0dbh0MISacbQy/2cdyyBSBO3Qg4/kaZ9q03H/IK/wDJhv8ACknisDNIEu5IFLZ8t4iSvtwecVZVdDGkvbmUm9MwdbrD4WPBBTZ0OTg7s9sVZBEJNO+yPN/Zx3eYqqDcN0wSf6fnW14dhhWzmna0IhlCs0bTEjAbKkAKSWypwPQHPUVgJDp/mKGvpJE3DKpCcn6ZPWug037Ykk7tpt5LFMQVURBfLwMDaSTxtOOnSlIqIzXbe5a5ht7KJLlidweVhI3IPGGzgcN68jsRQdG1H+yldbRTfGYho/s0WzZjrnHXNWIZGuNVKPZmGXfHtjYjhctxjDcksTnB69K682U32VW+wnb9rZ8eTzjaOf8AUf59ahuw7XPOJtO1uNS0mnRAAZJ8iP8Awq1pK6hKBbR6e0tu5IlfyAqKeMEdBwR+PNdFd3FvpimWeS1V0B2xK6b2bHAx5SnHr04rnpNR8RXdurOgkVUwu2TBIAwcAN6DtTu2FkjE1ZbldQlF3jzsjJAwMY4/TFFLqsjyzRSyHLvCpY0VaIe4/wAPyCHWbaRgSFbOAOTwa3/7Ts7mKTdcKFQmVj9mzxn0II6t9feuTUlWDKSCOQR2qSS5uJU2SXErr6M5IoauNSsdfBr+hwszASyl9u8NAEXKjAYBSOcE5Pf0q0nirQgObeU/g/8A8XXA0UuRBzs7u1mt9Suzf2AMQ82UZIbKfu4sHqSBlTzmrdqdRhbdBqdvnpzcov8A6ERXA212YYjE0UcqbtwDFgQcY4KkH/8AVUk+pXUgRY5GgRAdqxyNjnqeSTS5R8x3eoz6mkjeRd2BzGNoM+7D7uclTjGKqfbPEu3/AI+NLx/10b/GuMGoX46X1yP+2rf40v8AaWo/9BC7/wC/zf40coOR3mnT6nJLGLq7slxuL7ZyuemMFiB60Xb6lMwafUrfIGARdI2B/wABJrgjqF+et9dH/ts3+NOg1K7jL7pnmR12sjyNgjIPYg9QKXIw5jrNSjtYz5+oSuYj5KNIobLcsSVPfoOR61Ebjwhtx9u1D/yJ/jXLXF4ZYTEsMcSswZtpYkkZxyxPqarVSiDkdTNdaAXUxanfBFGAhQspHuD1qympWaxxytfK0QciMFpy2Ac4btxn8q42pIp5ogRFNIgPJCsRQ4iUi3r0kUl8GhGE8pMcY7UVRdmdizsWY9STkmiqWgm7j7aZre4SdUjcochZEDqfYg8EV6N8WpbPw94otLbStG0eK3exinaNrJGBZi2eSM9h3rh/D+knVZ5zJcpaWlrEZrq4cEiNAQOAPvMSQAO5NejfFTU10nxFZxXK297dixikiuJrGFkC87UKFSccddx61yVXetFLs/0N6a/dt+hifE/Q9Kt9K8M61pVkLG41q182axjJKq3y4ZAeQDnp7Vd8Zafpfw5s7HR49PtNR8S3FutxfXV3GJY7UN92OOM/Ln1Zgfbrxd1xbXWfCGj/ABMnR4L621KO3vYfMZopVRsgxhidnT7o460fH7T4p/ijZancXBTSNYht5I7teVEeArEfQc/iKwpTblGnJ6e9f1XTzsn8zScUk5Jdvx6nNaP4l0u/sdR07xPo2mSmWzlNnfQWq281vOEJjyYgAylgFIYHrXR/DzwwjfBzxB4103R4da1y0vktVimhE62cG0M83lHIZskDJBAAJxW78Dh4Q8Q+KtV0K+8BaO1pZ6fNdRO8sksxMZHDOW2nIPVQB6Vl+DviGPCzweJLHw6PD0V/LJCJ9Ind4pDHtJWW3mZlcDevRkPPBFOpOTcoU42as99PTfrYmMUkpSfc5NPEul6v4S1mw17R9LGqpHHLpmoW1qtvIHEih42EYCuChYjI4K9a42vpDxRYeC/ir4K8Sa5a6TZ6R4q0Sw/tQ3mn5W11GDnJKHlWyrKQfmDD7zCvm+ujDVFNPSzW6/y8jKrFq2tz1/XvDWjfC74e6FqOraVbav4v8RQfa4IbxS9vp1txtYx9HkbI+9kDnjjnl/DXirTL67k0/wAX6Lo9xYXMTotzDZJbTWsm07HVoguQGxlTkYr0f9rsf25ZeBPHGnZl0jUNES3SReVjlQlih9D8xGP9k+leBxRySyrFEjSSOQqqoyWJ6ADuaywq9tR557u/y128rFVHyTstjR0fw9rmrwvPpmlXd1CjBGkjjOwMei7umfbrUMmkarHqp0l9NvF1ANtNqYW83PXG3Ga7i607Vf8AhVegt4r1aLTPD6zzyaTaw23mXVyzEeY+MqNoIxuZh14zW78YZAvjHwBf28kwmm0exYzMcSPhsAsR/FitPrD5+Xvf8P6+QvZK1/T8TzNvDXiFY72RtE1AJYnF2xt2xCcZw3HBxzTLXw/rl1apdW2k3ksLgsjLETvA6lfUfSu++O3iHWbH4o69ZWOoT2tsYxA8UTkI6vGpfI6Eknk9amxovjW90yew1WTw/wCKrGCKCO0uEIidox8oQ/w/T9KlYifs4zktGr97adf8y/YxcnFPVHlBBBIIwRRVnVoLm21S6t71NlzHM6zKOzgnP60V1p3OZ6FjRtVbTo7uBraG6tbuMJNDKWAbawZSCpBBBFbPiPxiPEN/HfaroOnzTxxLCpWSZBsXOBgP7muVoqXTi5c1tS1OSVuhv+IfFepazpdppBjtrLS7MloLO1QrGGOcscklm5PJPc1a0nxtf22gjw9qllZ63pCNuit7wNugPrHIpDJ9M49qp2kOngWs5kssm1KhZHGBPlsF19MY5PHTPGatTf2ebXFqdJF7x9qMgHl4wf8AV54+u3nPTiocIW5bFc0r3uWtG8dyeHBdv4U0Wy0i6u4Gt5Lou88ojb7yrvO1c4HO3PvVbQPGU+n+GZfDGoaTp+r6NJcfaVguVZXhlICl45EIZSQACOQfSpll8PW8kH2aSzlMEUkE3m2+RK3lFkkG7OT5gIzxwUHrU9i+guLRk/sdQTEdS+0rj935abvLHY7vMzt+bO3HFTyQ/lC8u5FceO57fwve+GvD2lW2i2GobVvnjkeWe4RSWWMyOeEySdqgZPXNcfXX60fCcuiXcmniOG9itrWOOM5PnEhS8gPQOPmVx06Ed62IT4Z/tE/azoZg/wCXEQhAceQ+fN42/f2ff53e2aqLjBOyE03uzL8HfEbWvD2gXPhqe2sdb8O3T75dL1GMyRK/9+Mgho291IqCbxfZWqSHw34W07Q7mRSpu1mlnmjBGCIzIxCEjI3AbvQio7JdDn1rULXVpLe3tyVnimi2kfJy0a+WNvzqWHAxuC9Oa0oJfDk1xDPcR6RDpsggYRKD56TF18wN/FsH7zr8u3GOaThBNu39fqNOVrXIk+IU0/g7TvDes6Bperx6UW/s+e48xXgDHJU7GAdc9j6DrSa78QrvXX0O41fR9OubzSFVEuPnQzIpJVWVWC4B9AOlUGm06+06K1xpsFy1icP5axYmE/GWA4JiHfjn1NXZJfDA/dKbVlDNkCHhsOoDb85HG44xgj60vZ0078vf+vmPmk+pl+OvE03i3XZNau7C1tbybHnG3L7ZCAADhiccDtVn/hLVbVYdak0OxbVYdjLOrOqM6gBXaMHBbgHsCeop1x/Zj3N4mbGJCv7uUeU20fNwFUAHPHI+Ycda5arjTi4qNtES5STvcmvbme9vJry5kMk88jSSOf4mJyTRUNFa7GYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAf//Z" alt="BGS Cars" width="52" height="52" style="border-radius:10px;display:block"><div><div class="serif" style="font-size:24px;line-height:1">BGS Cars</div><div class="mu" style="font-size:9px;letter-spacing:.2em">LOCATION DE VOITURES</div></div></div>
-<nav class="row" id="tabs" style="flex-wrap:nowrap;overflow-x:auto"><div class="tab on" data-v="book">Réserver un véhicule</div><div class="tab" data-v="mine">Mes réservations</div></nav>
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(480px,100%);background:#fff;border-left:1px solid var(--bd);transform:translateX(105%);transition:.25s;z-index:50;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.12)}
+#drawer.open{transform:none}
+footer{background:#111318;color:#D9D6CE;margin-top:30px}
+#pa{display:none}#pa.open{display:block;position:fixed;inset:0;background:#fff;overflow:auto;z-index:90;padding:16px}
+.doc{max-width:780px;margin:0 auto;color:#111}.doc table{width:100%;border-collapse:collapse}.doc td,.doc th{padding:6px;border-bottom:1px solid #ddd;text-align:left}.doc td.n{text-align:right;white-space:nowrap}
+@media print{body>*:not(#pa){display:none!important}#pa.open{position:static;padding:0}.tb{display:none}}
+</style></head><body>
+<header><div class="w hd"><div class="row" style="flex-wrap:nowrap"><img src="data:image/jpeg;base64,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" alt="BGS Cars" width="48" height="48" style="border-radius:10px;display:block"><div><div class="serif" style="font-size:24px;line-height:1">BGS Cars</div><div class="mu" style="font-size:9px;letter-spacing:.2em">LOCATION DE VOITURES</div></div></div>
+<nav id="tabs"><div class="tab on" data-a="tab:book">Réserver un véhicule</div><div class="tab" data-a="tab:mine">Mes réservations</div></nav>
 <select id="cur" style="width:auto"><option>MAD</option><option>EUR</option><option>USD</option></select></div></header>
 
 <section id="v-book">
-<div class="hero" id="hero"><div class="w"><h1 class="serif" style="font-size:clamp(34px,6vw,58px);margin:0 0 6px;line-height:1.05">Porsche, Mercedes, Audi.<br>Prêtes à votre arrivée.</h1>
-<p style="margin:0 0 16px;max-width:520px;opacity:.9">Remise des clés à l’aéroport ou en gare, partout au Maroc.</p>
-<div class="row" style="margin-bottom:16px"><span class="chip">Caution réduite ou nulle</span><span class="chip">-10% dès 7 j • -18% dès 14 j</span><span class="chip">Suivi retard de vol</span></div>
+<div class="hero" id="hero"><div class="w"><h1 class="serif" style="font-size:clamp(34px,6vw,58px);margin:0 0 6px;line-height:1.05">Du citadin au prestige.<br>Prêtes à votre arrivée.</h1>
+<p style="margin:0 0 16px;max-width:520px;opacity:.9">Voitures, vans et utilitaires. Remise des clés à l’aéroport ou en gare, partout au Maroc.</p>
+<div class="row" style="margin-bottom:16px"><span class="chip">Caution réduite ou nulle</span><span class="chip">-10% dès 7 j • -18% dès 14 j • -25% dès 30 j</span><span class="chip">Suivi retard de vol</span></div>
 <button class="btn" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">Voir les véhicules</button></div></div>
-<div class="w"><div class="card bar">
-<div><label>Retrait</label><select id="from"></select></div>
+<div class="w"><div class="card bar" id="bar">
+<div><label>Recherche</label><input id="q" placeholder="Modèle, carburant…" autocomplete="off"></div>
+<div><label>Agence de retrait</label><select id="from"></select></div>
 <div><label><input type="checkbox" id="ow" style="width:auto;margin-right:4px">Aller simple</label><select id="to" disabled></select></div>
 <div class="dt"><label>Départ</label><div class="two"><input type="date" id="d1d"><select id="d1t"></select></div></div>
 <div class="dt"><label>Retour</label><div class="two"><input type="date" id="d2d"><select id="d2t"></select></div></div>
-<div><label>Catégorie</label><select id="cat"><option value="">Toutes</option><option>Sportive</option><option>Berline</option><option>SUV</option></select></div>
-<div><label>Tri</label><select id="sort"><option value="av">Disponibles d’abord</option><option value="pa">Prix croissant</option><option value="pd">Prix décroissant</option></select></div></div>
-<div id="nt" class="xs" style="margin:8px 0;color:#8A5A00"></div><div class="row xs mu" id="info" style="margin:10px 0"></div>
+<div><label>Durée (jours)</label><input type="number" id="du" min="1" max="90"></div>
+<div><label>Catégorie</label><select id="cat"></select></div>
+<div><label>Tri</label><select id="sort"><option value="av">Disponibilité</option><option value="pa">Prix croissant</option><option value="pd">Prix décroissant</option></select></div>
+<div><label style="text-transform:none;font-size:13px;color:var(--ink)"><input type="checkbox" id="onlyav" checked style="width:auto;margin-right:6px">Disponibles uniquement</label></div></div>
+<div id="nt" class="xs" style="margin:8px 0;color:#8A5A00"></div>
+<div class="row xs mu" id="info" style="margin:10px 0"></div>
 <div class="grid" id="grid"></div></div>
-<div style="height:40px"></div>
 </section>
+<section id="v-mine" hidden><div class="w" style="padding-top:16px"><div class="grid" id="mine"></div></div></section>
 
-<main class="w" style="padding-top:16px;padding-bottom:40px">
-<section id="v-mine" hidden><div class="grid" id="mine"></div></section>
-</main>
-
-<footer style="background:#111318;color:#D9D6CE"><div class="w" style="padding:32px 16px 16px"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+<footer><div class="w" style="padding:32px 16px 16px"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
 <div><b class="serif" style="font-size:24px;color:#fff">BGS Cars</b><div class="xs" style="opacity:.7;margin:6px 0 12px">Assistance 24h/24, 7j/7</div><button class="btn" id="fw">WhatsApp 24/7</button></div>
 <div><b>Agences</b><div class="xs" style="line-height:1.9;margin-top:6px">Casablanca — Aéroport CMN<br>Rabat — Aéroport RBA<br>Kénitra — Gare TGV Al Boraq<br>Marrakech — Aéroport RAK<br>Tanger — Aéroport TNG</div></div>
 <div><b>Conditions de location</b><div class="xs" style="line-height:1.9;margin-top:6px">Âge minimum : 23 ans<br>Permis valide depuis 2 ans minimum<br>Paiement : Visa, Mastercard, espèces (MAD), virement entreprise<br>Caution selon la protection choisie</div></div></div>
-<div class="row sp xs" style="border-top:1px solid #2a2d33;margin-top:20px;padding-top:12px;color:#8d9097"><span>© 2026 BGS Cars</span><span>Disponibilités mises à jour par l’agence</span></div></div></footer>
-<div id="drawer"><div class="p row sp" style="border-bottom:1px solid var(--bd)"><div><b id="dt"></b><div class="mu xs" id="ds"></div></div><button class="btn2" id="dx">✕</button></div>
-<div id="dbody" class="p" style="overflow-y:auto;flex:1"></div>
-<div class="p row sp" style="border-top:1px solid var(--bd)"><div><div class="mu xs">Total estimé</div><b id="tot" class="gold" style="font-size:20px"></b></div><div class="row"><button class="btn2" id="bk">Retour</button><button class="btn" id="nx">Continuer</button></div></div></div>
+<div class="xs" style="border-top:1px solid #2a2d33;margin-top:20px;padding-top:12px;color:#8d9097">© 2026 BGS Cars • Disponibilités mises à jour par l’agence</div></div></footer>
+
+<div id="drawer"><div class="pd row sp" style="border-bottom:1px solid var(--bd);flex-wrap:nowrap"><div><b id="dt"></b><div class="mu xs" id="ds"></div></div><button class="btn2" id="dx">✕</button></div>
+<div id="dbody" class="pd" style="overflow-y:auto;flex:1"></div>
+<div class="pd row sp" style="border-top:1px solid var(--bd);flex-wrap:nowrap"><div><div class="mu xs">Total estimé</div><b id="tot" class="gold" style="font-size:20px"></b></div><div class="row" style="flex-wrap:nowrap"><button class="btn2" id="bk">Retour</button><button class="btn" id="nx">Continuer</button></div></div></div>
 <div id="pa"></div>
 
 <script>
 (()=>{
-const R={MAD:1,EUR:.092,USD:.1},AG={CMN:"Aéroport Casablanca CMN",RBA:"Aéroport Rabat-Salé RBA",KEN:"Gare Kénitra TGV",RAK:"Aéroport Marrakech RAK",TNG:"Aéroport Tanger TNG"};
-const U=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=80`;
-const C=[
-{id:1,n:"Porsche 911 Carrera S",cat:"Sportive",ag:"CMN",p:4200,dep:30000,fu:"Essence",km:200,s:"free",seats:"2 pl. • 1 bag.",img:U("1503376780353-7e6692767b70")},
-{id:2,n:"Mercedes Classe S 500",cat:"Berline",ag:"RBA",p:3600,dep:20000,fu:"Hybride",km:250,s:"free",seats:"5 pl. • 3 bag.",img:U("1617814076367-b759c7d7e738")},
-{id:3,n:"Mercedes G63 AMG",cat:"SUV",ag:"CMN",p:5200,dep:40000,fu:"Essence",km:200,s:"busy",nx:"Retour 16h",seats:"5 pl. • 4 bag.",img:U("1520031441872-265e4ff70366")},
-{id:4,n:"Audi RS6 Avant",cat:"Sportive",ag:"RAK",p:3900,dep:25000,fu:"Essence",km:200,s:"free",seats:"5 pl. • 5 bag.",img:U("1606664515524-ed2f786a0bd6")},
-{id:5,n:"Audi Q8 55 TFSI",cat:"SUV",ag:"KEN",p:2600,dep:15000,fu:"Hybride",km:300,s:"prep",nx:"Demain 09:00",seats:"5 pl. • 5 bag.",img:U("1555215695-3004980ad54e")},
-{id:6,n:"Audi A6 Avant",cat:"Berline",ag:"TNG",p:1900,dep:10000,fu:"Diesel",km:300,s:"free",seats:"5 pl. • 5 bag.",img:U("1494976388531-d1058494cdd8")},
-{id:7,n:"Mercedes Classe C 220d",cat:"Berline",ag:"RBA",p:1500,dep:8000,fu:"Diesel",km:300,s:"busy",nx:"Dans 3 jours",seats:"5 pl. • 3 bag.",img:U("1617531653332-bd46c24f2068")}];
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const S={cur:"MAD",cars:[],step:1,pr:0,opts:[],promo:"",biz:false,f:{}},B=new Set();
-let store=[];try{store=JSON.parse(localStorage.getItem("bgs")||"[]")}catch(e){}
-const save=()=>{try{localStorage.setItem("bgs",JSON.stringify(store))}catch(e){}};
-const M=n=>Math.round(n*R[S.cur]).toLocaleString("fr-FR")+" "+S.cur;
-const pad=n=>String(n).padStart(2,"0"),L=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-const stB=s=>s=="free"?'<span class="b g">Disponible</span>':s=="prep"?'<span class="b a">En préparation</span>':'<span class="b r">Réservé</span>';
-const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
-const dk=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
-const dv=k=>$("#"+k+"d").value+"T"+$("#"+k+"t").value,sdv=(k,s)=>{$("#"+k+"d").value=s.slice(0,10);$("#"+k+"t").value=s.slice(11,16)};
-["d1t","d2t"].forEach(i=>$("#"+i).innerHTML=Array.from({length:48},(_,k)=>`<option>${pad(k>>1)}:${k%2?"30":"00"}</option>`).join(""));
-const rng=(a,b)=>{const o=[];let d=new Date(a.slice(0,10)+"T12:00");const e=new Date(b.slice(0,10)+"T12:00");while(d<=e&&o.length<400){o.push(dk(d));d=addD(d,1)}return o};
-let SCH=ld("bgs_sch",{}),PUB={s:{}};
-const st_=(id,k)=>{const v=(PUB.s[id]||{})[k];return v=="r"?"res":v=="p"?"prep":(SCH[id]&&SCH[id][k])||"free"};
-const block=(ids,a,b)=>{(ids||[]).forEach(id=>rng(a,b).forEach(k=>{(SCH[id]=SCH[id]||{})[k]="res"}));sv("bgs_sch",SCH)};
-const free_=r=>{(r.ids||[]).forEach(id=>rng(r.d1,r.d2).forEach(k=>{if(SCH[id]&&SCH[id][k]=="res")SCH[id][k]="free"}));sv("bgs_sch",SCH)};
-let CFG={code:"BGSPRO",pct:5};
-$("#from").innerHTML=Object.entries(AG).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");$("#to").innerHTML=$("#from").innerHTML;
-const t=new Date();t.setDate(t.getDate()+1);t.setHours(10,0,0,0);const e=new Date(t);e.setDate(e.getDate()+3);sdv("d1",L(t));sdv("d2",L(e));
-$("#hero").style.backgroundImage=`url(${U("1492144534655-ae79c964c9d7")})`;
-const days=()=>Math.max(1,Math.ceil((new Date(dv("d2"))-new Date(dv("d1")))/864e5)||1);
-const owFee=()=>$("#ow").checked&&$("#to").value!=$("#from").value?(days()>=5?0:1500):0;
-const dsc=d=>d>=14?.18:d>=7?.1:0;
-function Q(){const d=days(),n=S.cars.length,base=S.cars.reduce((a,c)=>a+c.p,0)*d,dd=dsc(d),lot=n>=5?.12:n>=3?.08:0,pro=S.promo.toUpperCase()==CFG.code?CFG.pct/100:0;
-const prot=[0,150,350][S.pr]*n*d,o={chauf:900*d,tarmac:600,isofix:40*d,wifi:50*d},op=S.opts.reduce((a,k)=>a+o[k],0),dep=S.cars.reduce((a,c)=>a+c.dep,0)*[1,.5,0][S.pr],ow=owFee();
-return{d,base,dd,lot,pro,prot,op,ow,dep,tot:base*(1-dd)*(1-lot)*(1-pro)+prot+op+ow}}
-function grid(){const c=$("#cat").value,s=$("#sort").value,d=days(),ks=rng(dv("d1"),dv("d2")),av=x=>ks.every(k=>st_(x.id,k)=="free");
-const nx=x=>{const bl=ks.filter(k=>st_(x.id,k)!="free").pop();let q=new Date(bl+"T12:00");for(let i=0;i<30;i++){q=addD(q,1);if(st_(x.id,dk(q))=="free")return pad(q.getDate())+"/"+pad(q.getMonth()+1)}return "—"};
-const l=C.filter(x=>!c||x.cat==c);l.sort((a,b)=>s=="pa"?a.p-b.p:s=="pd"?b.p-a.p:(av(a)?0:1)-(av(b)?0:1));
-$("#grid").innerHTML=l.map(x=>{const ok=av(x);return `<div class="card"><div class="ph"><span class="nm">${x.n.split(" ")[0]}</span><img src="${x.img}" alt="${x.n}" loading="lazy" onerror="this.remove()">${ok?'<span class="b g">Disponible sur vos dates</span>':`<span class="b r">Indisponible • libre dès le ${nx(x)}</span>`}</div>
-<div class="p"><div class="row sp"><b>${x.n}</b><span class="mu xs">${x.cat}</span></div>
-<div class="xs mu" style="margin:4px 0 8px">Boîte auto • ${x.fu} • ${x.seats} • ${x.km} km/j inclus<br><span style="color:#136B3A">Plein au départ • Contrôle validé</span></div>
-<div class="row" style="flex-wrap:nowrap;margin-bottom:8px"><div class="price"><div class="mu" style="font-size:10px">PAR JOUR</div><b>${M(x.p)}</b></div><div class="price"><div class="mu" style="font-size:10px">MENSUEL B2B -25%</div><b>${M(x.p*.75)}/j</b></div></div>
-<div class="row sp xs"><span class="mu">Caution ${M(x.dep)}</span><span>Total ${d} j : <b class="gold">${M(x.p*d*(1-dsc(d))+owFee())}</b></span></div>
-<button class="btn" style="width:100%;margin-top:10px" data-r="${x.id}" ${ok?"":'disabled style="width:100%;margin-top:10px;opacity:.45;cursor:not-allowed"'}>${ok?"Réserver":"Indisponible"}</button></div></div>`}).join("");
-$("#info").innerHTML=`<span class="b bl">${d} jour(s)</span>${d>=14?'<span class="b g">Remise -18% appliquée</span>':d>=7?'<span class="b g">Remise -10% appliquée</span>':'<span class="b a">-10% dès 7 j • -18% dès 14 j</span>'}${$("#ow").checked?`<span class="b a">Rapatriement : ${owFee()?M(1500):"offert (5 j et plus)"}</span>`:""}`}
-const seed=(i,j)=>{const x=Math.sin(i*97+j*13)*1e4;return x-Math.floor(x)};
-const G=c=>Array.from({length:14},(_,j)=>c.s=="busy"&&j<3?"res":seed(c.id,j)>.82?"res":seed(c.id,j)>.7&&j<10?"prep":"free");
-function mine(){$("#mine").innerHTML=store.map((r,i)=>`<div class="card p"><div class="row sp"><b class="gold">${r.ref}</b><span class="b ${r.st=="Annulé"||r.st=="Refusé"?"r":r.st=="En attente"?"a":"g"}">${r.st}</span></div><div style="margin-top:4px">${E(r.car)}</div><div class="mu xs" style="margin:6px 0 10px">${r.d1.replace("T"," ")} → ${r.d2.replace("T"," ")}<br>${r.from} → ${r.to} • ${M(r.tot)}</div><div class="row"><button class="btn2" data-m="add:${i}" ${r.st=="Annulé"||r.st=="Refusé"?"disabled":""}>+1 jour</button><button class="btn2" data-m="can:${i}" ${r.st=="Annulé"||r.st=="Refusé"?"disabled":""}>Annuler</button><button class="btn2" data-m="pr:${i}">Reçu</button></div></div>`).join("")||'<div class="mu">Aucune réservation.</div>'}
-const WA="212600000000",wa=m=>window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`,"_blank");
-function receipt(r){$("#pa").innerHTML=`<h2 style="font-family:serif;font-size:28px;margin:0">BGS Cars — Devis proforma</h2><p>Dossier ${r.ref} • ${new Date().toLocaleDateString("fr-FR")}</p><table><tr><td>Véhicule</td><td>${E(r.car)}</td></tr><tr><td>Période</td><td>${r.d1.replace("T"," ")} → ${r.d2.replace("T"," ")}</td></tr><tr><td>Trajet</td><td>${r.from} → ${r.to}</td></tr>${r.ice?`<tr><td>Société / ICE</td><td>${E(r.rs)} / ${E(r.ice)} • BC ${E(r.bc||"-")}</td></tr>`:""}<tr><td><b>Total</b></td><td><b>${M(r.tot)}</b></td></tr></table><p style="font-size:11px">Document proforma non contractuel.</p>`;setTimeout(()=>window.print(),50)}
-function open_(cars,a,b){S.cars=cars;S.step=1;S.pr=0;S.opts=[];S.promo="";S.biz=false;S.f={};if(a)sdv("d1",a);if(b)sdv("d2",b);grid();$("#drawer").classList.add("open");draw()}
-function draw(){const st=S.step,q=Q(),F=S.f,v=k=>E(F[k]||"");$("#dt").textContent=["","1/3 · Protection & options","2/3 · Conducteur","3/3 · Confirmation"][st];$("#ds").textContent=S.cars.map(c=>c.n).join(", ")+" • "+q.d+" j";$("#tot").textContent=M(q.tot);$("#bk").style.visibility=st==2?"visible":"hidden";$("#nx").textContent=["","Continuer","Confirmer","Fermer"][st];
-let h="";
-if(st==1)h=`${[["Essentiel","Caution standard, franchise de base"],["Sérénité","Caution -50%, franchise allégée"],["Intégral VIP","Zéro caution, rachat total de franchise"]].map((p,i)=>`<div class="opt ${S.pr==i?"on":""}" data-p="${i}"><div class="row sp"><b>${p[0]}</b><span class="gold">${i?"+"+M([0,150,350][i])+"/j":"Inclus"}</span></div><div class="mu xs">${p[1]}</div></div>`).join("")}
-<div class="opt" style="cursor:default">Caution bloquée : <b class="gold">${M(q.dep)}</b></div>
-<div class="two" style="margin-bottom:10px">${[["chauf","Chauffeur bilingue"],["tarmac","Livraison aéroport / gare TGV"],["isofix","Siège Isofix"],["wifi","Wi-Fi embarqué"]].map(o=>`<label class="opt ${S.opts.includes(o[0])?"on":""}" style="text-transform:none;font-size:12px;color:var(--ink);margin:0"><input type="checkbox" style="width:auto;margin-right:6px" data-o="${o[0]}" ${S.opts.includes(o[0])?"checked":""}>${o[1]}</label>`).join("")}</div>
-<label>Code promo</label><input id="pro" value="${E(S.promo)}" placeholder="BGSPRO">`;
-if(st==2)h=`<div class="two" style="margin-bottom:10px"><button class="${S.biz?"btn2":"btn"}" data-bz="0">Particulier</button><button class="${S.biz?"btn":"btn2"}" data-bz="1">Compte entreprise</button></div>${S.biz?`<label>Raison sociale</label><input data-f="rs" value="${v("rs")}"><div class="two" style="margin:8px 0"><div><label>ICE</label><input data-f="ice" value="${v("ice")}"></div><div><label>N° bon de commande</label><input data-f="bc" value="${v("bc")}"></div></div>`:""}
-${[["nom","Nom complet",""],["tel","Téléphone / WhatsApp","+212 6…"],["pm","N° de permis",""],["vol","N° de vol ou de train",""]].map(f=>`<div style="margin-top:8px"><label>${f[1]}</label><input data-f="${f[0]}" value="${v(f[0])}" placeholder="${f[2]}"></div>`).join("")}<div id="err" class="xs" style="color:#A12222;margin-top:8px"></div>`;
-if(st==3){const r=S.last;h=`<div class="card p" style="background:#FBF6EA">${r.sent?'<span class="b g">Demande transmise à l’agence (chiffrée)</span>':r.sent===false||!AGENCE?'<span class="b a">Envoyez la demande par WhatsApp</span>':'<span class="b bl">Transmission chiffrée…</span>'}<div class="serif gold" style="font-size:36px">${r.ref}</div><div>${r.car}</div><div class="mu xs">${r.d1.replace("T"," ")} → ${r.d2.replace("T"," ")}</div><div style="margin-top:8px">Total <b>${M(r.tot)}</b> • Caution ${M(q.dep)}</div></div><div class="two" style="margin-top:12px"><button class="btn2" id="pp">Imprimer le devis</button><button class="btn" id="ww">Envoyer sur WhatsApp</button></div>`}
-if(st<3)h+=`<div class="mu xs" style="margin-top:12px">Base ${M(q.base)}${q.dd?` • durée -${q.dd*100}%`:""}${q.lot?` • lot -${q.lot*100}%`:""}${q.pro?" • promo -5%":""}${q.ow?` • rapatriement ${M(q.ow)}`:""}</div>`;
-$("#dbody").innerHTML=h}
-function conf(){const F=S.f;if(!F.nom||!F.tel||!F.pm){$("#err").textContent="Nom, téléphone et permis requis.";return}
-const q=Q(),r={ref:"BGS-2026-"+(1000+Math.floor(Math.random()*9000)),car:S.cars.map(c=>c.n).join(" + "),d1:dv("d1"),d2:dv("d2"),ids:S.cars.map(c=>c.id),from:$("#from").value,to:$("#ow").checked?$("#to").value:$("#from").value,st:"En attente",tot:q.tot,ppd:S.cars.reduce((a,c)=>a+c.p,0),cli:F.nom,tel:F.tel,rs:S.biz?F.rs:"",ice:S.biz?F.ice:"",bc:S.biz?F.bc:"",dep:q.dep,pm:F.pm,vol:F.vol};
-store.unshift({...r,tel:"",pm:"",vol:""});block(r.ids,r.d1,r.d2);save();S.last=r;S.step=3;draw();mine();fleet();deliver(r).then(()=>{if(S.step==3&&S.last==r)draw()})}
-document.addEventListener("click",ev=>{const t=ev.target.closest("[data-v],[data-r],[data-g],[data-p],[data-bz],[data-m]");
-if(t){const d=t.dataset;
-if(d.v){$$(".tab").forEach(x=>x.classList.toggle("on",x==t));$("#v-book").hidden=d.v!="book";$("#v-mine").hidden=d.v!="mine";if(d.v=="mine")mine();scrollTo(0,0)}
-else if(d.r)open_([C.find(c=>c.id==d.r)]);
-else if(d.p){S.pr=+d.p;draw()}else if(d.bz){S.biz=d.bz=="1";draw()}
-else if(d.m){const[k,i]=d.m.split(":"),r=store[i];
-if(k=="add"){const x=new Date(r.d2);x.setDate(x.getDate()+1);r.d2=L(x);block(r.ids,r.d2,r.d2);r.tot+=r.ppd;save();mine()}
-if(k=="can"&&window.confirm("Annuler cette réservation ?")){r.st="Annulé";free_(r);save();mine()}
-if(k=="pr")receipt(r)}}
-const id=ev.target.id;
-if(id=="dx")$("#drawer").classList.remove("open");
-if(id=="nx"){if(S.step==1){S.step=2;draw()}else if(S.step==2)conf();else $("#drawer").classList.remove("open")}
-if(id=="bk"){S.step=1;draw()}
-if(id=="pp")receipt(S.last);
-if(id=="ww"){const x=S.last;(async()=>{const e=x.env||(AGENCE&&AGENCE.e?await pack(x):"");wa(`Bonjour BGS Cars, demande de réservation ${x.ref} : ${x.car}, ${x.d1.replace("T"," ")} → ${x.d2.replace("T"," ")}, total ${M(x.tot)}. Merci de confirmer.${e?"\n\nCode dossier chiffré (ne pas modifier) :\n"+e:""}`)})()}
-});
-document.addEventListener("change",ev=>{const t=ev.target;
-if(t.dataset.o){S.opts=t.checked?[...S.opts,t.dataset.o]:S.opts.filter(x=>x!=t.dataset.o);draw()}
-if(t.id=="ow")$("#to").disabled=!t.checked;
-if(["ow","to","from","d1","d2","cat","sort"].includes(t.id))grid();
-if(t.id=="fs")fleet()});
-document.addEventListener("input",ev=>{const t=ev.target;if(t.dataset.f)S.f[t.dataset.f]=t.value;if(t.id=="pro"){S.promo=t.value;$("#tot").textContent=M(Q().tot)}if(t.id=="q")fleet()});
-$("#cur").onchange=ev=>{S.cur=ev.target.value;grid();fleet();mine();if($("#drawer").classList.contains("open"))draw()};
-
-// Identité publique de l’agence (clés de vérification et de chiffrement + boîte de réception). Collez l’objet JSON à la place de null.
-const AGENCE={"s":{"crv":"P-256","ext":true,"key_ops":["verify"],"kty":"EC","x":"dMy3CDZBiPVZtmVY-2GC22fXZLkfDASrsZV7ZbmT2js","y":"sIYm7MAQWgBlHHIqfegv0gdFq0oa9sBOlEUOtz-Z26w"},"e":{"crv":"P-256","ext":true,"key_ops":[],"kty":"EC","x":"85GF5Fj1ypI1B2_e8pjLGYTc4kpzbVhLhV5w0dobqh0","y":"ID9hCOyH-yjl0pU4mk17hNBgKQJR2xks8KEGeMozObk"},"t":"bgs-LbRpVZ70Vhui8EQf"};
+// Identité publique de l’agence (clés + boîte de réception), générée par l’espace gérant. Collez l’objet JSON à la place de null.
+const AGENCE=null;
 const FLEET_URL="fleet.json";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],pad=n=>String(n).padStart(2,"0");
+const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const R={MAD:1,EUR:.092,USD:.1},BR={CMN:"Aéroport Casablanca CMN",RBA:"Aéroport Rabat-Salé RBA",KEN:"Gare Kénitra TGV",RAK:"Aéroport Marrakech RAK",TNG:"Aéroport Tanger TNG"},BK=Object.keys(BR);
+const CATS=["Économique","SUV & milieu de gamme","Prestige","Vans passagers","Utilitaires"];
+const U=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=80`;
+const ROWS=[["Dacia Logan","Économique","Diesel","Manuelle",5,3,"",300,350,4000],["Dacia Sandero","Économique","Essence","Manuelle",5,3,"",300,380,4000],["Renault Clio 5","Économique","Essence","Manuelle",5,2,"",300,420,5000],["Hyundai i10","Économique","Essence","Manuelle",4,2,"",250,330,3500],["Hyundai i20","Économique","Essence","Automatique",5,2,"",300,400,4500],["Kia Picanto","Économique","Essence","Manuelle",4,2,"",250,320,3500],
+["Dacia Duster","SUV & milieu de gamme","Diesel","Manuelle",5,3,"",300,600,6000],["Renault Megane","SUV & milieu de gamme","Diesel","Automatique",5,3,"",300,550,6000],["Nissan Qashqai","SUV & milieu de gamme","Diesel","Automatique",5,3,"",300,750,8000],["Toyota Corolla","SUV & milieu de gamme","Hybride","Automatique",5,3,"",300,650,7000],
+["Mercedes Classe C 220d","Prestige","Diesel","Automatique",5,3,"",250,1500,15000,"1617531653332-bd46c24f2068"],["Mercedes Classe S 500","Prestige","Hybride","Automatique",5,3,"",250,3600,20000,"1617814076367-b759c7d7e738"],["Mercedes G63 AMG","Prestige","Essence","Automatique",5,4,"",200,5200,40000,"1520031441872-265e4ff70366"],["Audi A6 Avant","Prestige","Diesel","Automatique",5,5,"",300,1900,10000,"1494976388531-d1058494cdd8"],["Audi Q8 55 TFSI","Prestige","Hybride","Automatique",5,5,"",300,2600,15000,"1555215695-3004980ad54e"],["Porsche 911 Carrera S","Prestige","Essence","Automatique",2,1,"",200,4200,30000,"1503376780353-7e6692767b70"],
+["Renault Trafic Combi 9 places","Vans passagers","Diesel","Manuelle",9,9,"",300,1100,8000],["Ford Tourneo Custom 9 places","Vans passagers","Diesel","Automatique",9,9,"",300,1200,9000],
+["Dacia Dokker Van","Utilitaires","Diesel","Manuelle",2,0,"3,3 m³ • 600 kg",300,350,4000],["Renault Express Van","Utilitaires","Diesel","Manuelle",2,0,"3,3 m³ • 650 kg",300,400,4500],["Renault Trafic L1H1","Utilitaires","Diesel","Manuelle",3,0,"5,2 m³ • 1 000 kg",300,800,6000],["Renault Master","Utilitaires","Diesel","Manuelle",3,0,"11 m³ • 1 200 kg",300,1000,8000]];
+const M0=ROWS.map((r,i)=>({id:i+1,n:r[0],cat:r[1],fu:r[2],tr:r[3],seats:r[4],bags:r[5],cargo:r[6],km:r[7],p:r[8],dep:r[9],img:r[10]?U(r[10]):""}));
+let D={models:M0,units:M0.flatMap(m=>[0,2].map(k=>({m:m.id,b:BK[(m.id+k)%5],s:{}}))),promos:[{code:"BGSPRO",type:"pct",val:5}],ok:{},no:[]};
+let AG={name:"BGS Cars",ice:"000000000000000",rc:"000000",pat:"00000000",ifs:"00000000",addr:"Adresse de l’agence, Maroc",tel:"+212 600 000 000",wa:"212600000000"};
+let cur="MAD",store=ld("bgs2",[]);const save=()=>sv("bgs2",store);
+const S={m:null,from:"",owf:false,step:1,pr:0,opts:[],promo:"",biz:false,f:{}};
+const M=n=>Math.round(n*R[cur]).toLocaleString("fr-FR")+" "+cur;
+const L=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const dk=d=>L(d).slice(0,10),addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const rng=(a,b)=>{const o=[];let d=new Date(a.slice(0,10)+"T12:00");const e=new Date(b.slice(0,10)+"T12:00");while(d<=e&&o.length<400){o.push(dk(d));d=addD(d,1)}return o};
+const TO=Array.from({length:48},(_,k)=>`<option>${pad(k>>1)}:${k%2?"30":"00"}</option>`).join("");
+const dv=k=>$("#"+k+"d").value+"T"+$("#"+k+"t").value,sdv=(k,s)=>{$("#"+k+"d").value=s.slice(0,10);$("#"+k+"t").value=s.slice(11,16)};
+const days=()=>Math.max(1,Math.ceil((new Date(dv("d2"))-new Date(dv("d1")))/864e5)||1);
+const disc=d=>d>=30?.25:d>=14?.18:d>=7?.1:0;
+const OP={chauf:["Chauffeur bilingue",d=>900*d],tarmac:["Livraison aéroport / gare TGV",()=>600],isofix:["Siège Isofix",d=>40*d],wifi:["Wi-Fi embarqué",d=>50*d]},PR=["Essentiel","Sérénité","Intégral VIP"],PRP=[0,150,350],PRD=[1,.5,0];
+const promoOf=c=>{c=String(c||"").trim().toUpperCase();return c&&D.promos.find(p=>p.code==c)||null};
+function price(m,d,pr,ops,pc,owf){const base=m.p*d,dp=disc(d),a=base*(1-dp),pi=promoOf(pc),pd=pi?Math.min(a,pi.type=="fix"?pi.val:a*pi.val/100):0,pt=PRP[pr]*d,os=ops.map(k=>[OP[k][0],OP[k][1](d)]),ow=owf&&d<5?1500:0;
+return{d,rate:m.p,base,dp,da:base*dp,pi:pi?pi.code:"",pd,pt,os,ow,tot:a-pd+pt+os.reduce((x,y)=>x+y[1],0)+ow,dep:m.dep*PRD[pr]}}
+const Q=()=>price(S.m,days(),S.pr,S.opts,S.promo,S.owf);
+const free=(mid,br,ks)=>D.units.filter(u=>u.m==mid&&(!br||u.b==br)&&ks.every(k=>!u.s[k]));
+// init controls
+$("#from").innerHTML='<option value="">Toutes les agences</option>'+BK.map(k=>`<option value="${k}">${BR[k]}</option>`).join("");$("#from").value="CMN";
+$("#to").innerHTML=BK.map(k=>`<option value="${k}">${BR[k]}</option>`).join("");
+$("#cat").innerHTML='<option value="">Toutes catégories</option>'+CATS.map(c=>`<option>${c}</option>`).join("");
+$("#d1t").innerHTML=TO;$("#d2t").innerHTML=TO;
+{const t=new Date();t.setDate(t.getDate()+1);t.setHours(10,0,0,0);sdv("d1",L(t));$("#d1d").min=dk(new Date());$("#du").value=3;sdv("d2",L(addD(t,3)))}
+$("#hero").style.backgroundImage=`url(${U("1492144534655-ae79c964c9d7")})`;
+function sync(id){if(id=="du"){const n=Math.max(1,Math.min(90,Math.round(+$("#du").value)||1));if($("#du").value!=="" )$("#du").value=n;if(!$("#d1d").value)return;const e=new Date(dv("d1"));e.setDate(e.getDate()+n);sdv("d2",L(e))}
+else if(id=="d1d"||id=="d1t"){if(!$("#d1d").value)return;const e=new Date(dv("d1"));e.setDate(e.getDate()+(Math.max(1,+$("#du").value||1)));sdv("d2",L(e))}
+else if(id=="d2d"||id=="d2t"){if(!$("#d2d").value||!$("#d1d").value)return;if(new Date(dv("d2"))<=new Date(dv("d1"))){const e=new Date(dv("d1"));e.setDate(e.getDate()+1);sdv("d2",L(e))}$("#du").value=days()}}
+const owBar=()=>$("#ow").checked&&$("#from").value&&$("#to").value!=$("#from").value;
+function grid(){const d=days(),ks=rng(dv("d1"),dv("d2")),br=$("#from").value,q=$("#q").value.trim().toLowerCase(),c=$("#cat").value,s=$("#sort").value,only=$("#onlyav").checked;
+let l=D.models.filter(m=>(!c||m.cat==c)&&(!q||(m.n+" "+m.cat+" "+m.fu+" "+m.tr).toLowerCase().includes(q))).map(m=>({m,f:free(m.id,br,ks)}));
+if(only)l=l.filter(x=>x.f.length);
+l.sort((a,b)=>s=="pa"?a.m.p-b.m.p:s=="pd"?b.m.p-a.m.p:(b.f.length-a.f.length)||a.m.p-b.m.p);
+$("#grid").innerHTML=l.length?l.map(({m,f})=>{const t=price(m,d,0,[],"",owBar()),ok=f.length>0;return `<div class="card"><div class="ph"><span class="nm">${E(m.n)}</span>${m.img?`<img src="${E(m.img)}" alt="${E(m.n)}" loading="lazy" onerror="this.remove()">`:""}${ok?`<span class="b g">Disponible • ${f.length} unité${f.length>1?"s":""}</span>`:'<span class="b r">Indisponible sur ces dates</span>'}</div>
+<div class="pd"><div class="row sp"><b>${E(m.n)}</b><span class="mu xs">${E(m.cat)}</span></div>
+<div class="xs mu" style="margin:4px 0 8px">${E(m.tr)} • ${E(m.fu)} • ${m.seats} places${m.bags?" • "+m.bags+" bagages":""}${m.cargo?" • "+E(m.cargo):""} • ${m.km} km/j inclus<br><span style="color:#136B3A">Plein au départ • Contrôle validé</span></div>
+<div class="row" style="flex-wrap:nowrap;margin-bottom:8px"><div class="price"><div class="mu" style="font-size:10px">PAR JOUR</div><b>${M(m.p)}</b></div><div class="price"><div class="mu" style="font-size:10px">${t.dp?"TARIF DURÉE -"+Math.round(t.dp*100)+"%":"TARIF DURÉE"}</div><b>${M(m.p*(1-t.dp))}/j</b></div></div>
+<div class="row sp xs"><span class="mu">Caution ${M(m.dep)}</span><span>Total ${d} j : <b class="gold">${M(t.tot)}</b></span></div>
+<button class="btn" style="width:100%;margin-top:10px" data-a="res:${m.id}" ${ok?"":"disabled"}>${ok?"Réserver":"Indisponible"}</button></div></div>`}).join(""):`<div class="card pd" style="grid-column:1/-1;text-align:center"><b>Aucun véhicule ne correspond</b><div class="mu xs" style="margin:6px 0 12px">Essayez d’autres dates, une autre agence ou une autre catégorie.</div><button class="btn2" data-a="reset">Réinitialiser les filtres</button></div>`;
+const dd=disc(d);$("#info").innerHTML=`<span class="b bl">${l.length} véhicule${l.length>1?"s":""}</span><span class="b bl">${d} jour${d>1?"s":""}</span>${dd?`<span class="b g">Remise durée -${Math.round(dd*100)}%</span>`:'<span class="b a">-10% dès 7 j • -18% dès 14 j • -25% dès 30 j</span>'}${$("#ow").checked?`<span class="b a">Rapatriement : ${owBar()&&d<5?M(1500):"offert (5 j et plus)"}</span>`:""}`}
+// tiroir de réservation
+function mirror(){$$("[data-b]").forEach(e=>{e.value=$("#"+e.dataset.b).value})}
+function upd(){if(!S.m)return;S.owf=!!owBar()||($("#ow").checked&&$("#to").value!=S.from);const q=Q(),ks=rng(dv("d1"),dv("d2")),n=free(S.m.id,S.from,ks).length;$("#tot").textContent=M(q.tot);$("#ds").textContent=S.m.n+" • "+q.d+" j • "+S.from;
+const w=$("#dwarn");if(w)w.textContent=n?"":"Plus de véhicule libre à cette agence sur ces dates.";$("#nx").disabled=S.step<3&&!n;
+const pm=$("#pcm");if(pm)pm.textContent=!S.promo.trim()?"":q.pi?"Code appliqué":"Code inconnu";
+const b=$("#bdn");if(b)b.innerHTML=`${M(q.rate)} × ${q.d} j = ${M(q.base)}${q.dp?` • durée -${Math.round(q.dp*100)}%`:""}${q.pt?` • protection ${M(q.pt)}`:""}${q.os.length?` • options ${M(q.os.reduce((x,y)=>x+y[1],0))}`:""}${q.pd?` • promo -${M(q.pd)}`:""}${q.ow?` • rapatriement ${M(q.ow)}`:""}`}
+function open_(m){S.m=m;S.step=1;S.pr=0;S.opts=[];S.promo="";S.biz=false;S.f={};const ks=rng(dv("d1"),dv("d2")),br=$("#from").value;S.from=br||(free(m.id,"",ks)[0]||{}).b||"CMN";S.owf=false;$("#drawer").classList.add("open");draw()}
+function draw(){const st=S.step,F=S.f,v=k=>E(F[k]||"");$("#dt").textContent=["","1/3 · Dates, protection & options","2/3 · Conducteur","3/3 · Confirmation"][st];$("#bk").style.visibility=st==2?"visible":"hidden";$("#nx").textContent=["","Continuer","Confirmer","Fermer"][st];let h="";
+if(st==1)h=`<div class="two" style="margin-bottom:8px"><div><label>Départ</label><input type="date" data-b="d1d"></div><div><label>Heure</label><select data-b="d1t">${TO}</select></div><div><label>Retour</label><input type="date" data-b="d2d"></div><div><label>Heure</label><select data-b="d2t">${TO}</select></div></div><div style="margin-bottom:6px"><label>Durée (jours)</label><input type="number" min="1" max="90" data-b="du"></div><div id="dwarn" class="xs" style="color:#A12222;min-height:16px;margin-bottom:6px"></div>
+${PR.map((p,i)=>`<div class="opt ${S.pr==i?"on":""}" data-a="pr:${i}"><div class="row sp"><b>${p}</b><span class="gold">${i?"+"+M(PRP[i])+"/j":"Inclus"}</span></div><div class="mu xs">${["Caution standard, franchise de base","Caution -50%, franchise allégée","Zéro caution, rachat total de franchise"][i]}</div></div>`).join("")}
+<div class="opt" style="cursor:default">Caution bloquée : <b class="gold">${M(S.m.dep*PRD[S.pr])}</b></div>
+<div class="two" style="margin-bottom:10px">${Object.entries(OP).map(([k,o])=>`<label class="opt ${S.opts.includes(k)?"on":""}" style="text-transform:none;font-size:12px;color:var(--ink);margin:0"><input type="checkbox" style="width:auto;margin-right:6px" data-o="${k}" ${S.opts.includes(k)?"checked":""}>${o[0]}</label>`).join("")}</div>
+<label>Code promo</label><input id="pro" value="${E(S.promo)}" placeholder="Code"><div id="pcm" class="xs gold" style="min-height:16px"></div>`;
+if(st==2)h=`<div class="two" style="margin-bottom:10px"><button class="${S.biz?"btn2":"btn"}" data-a="bz:0">Particulier</button><button class="${S.biz?"btn":"btn2"}" data-a="bz:1">Compte entreprise</button></div>${S.biz?`<label>Raison sociale</label><input data-f="rs" value="${v("rs")}"><div class="two" style="margin:8px 0"><div><label>ICE</label><input data-f="ice" value="${v("ice")}"></div><div><label>N° bon de commande</label><input data-f="bc" value="${v("bc")}"></div></div>`:""}${[["nom","Nom complet",""],["tel","Téléphone / WhatsApp","+212 6…"],["pm","N° de permis",""],["vol","N° de vol ou de train",""]].map(f=>`<div style="margin-top:8px"><label>${f[1]}</label><input data-f="${f[0]}" value="${v(f[0])}" placeholder="${f[2]}"></div>`).join("")}<div id="err" class="xs" style="color:#A12222;margin-top:8px"></div>`;
+if(st==3){const r=S.last;h=`<div class="card pd" style="background:#FBF6EA"><span class="b ${r.sent?"g":AGENCE&&r.sent===undefined?"bl":"a"}">${r.sent?"Demande transmise à l’agence (chiffrée)":AGENCE&&r.sent===undefined?"Transmission chiffrée…":"Envoyez la demande par WhatsApp"}</span><div class="serif gold" style="font-size:36px">${r.ref}</div><div>${E(r.model)}</div><div class="mu xs">${r.d1.replace("T"," ")} → ${r.d2.replace("T"," ")} • ${r.days} j</div><div style="margin-top:8px">Total <b>${M(r.tot)}</b> • Caution ${M(r.dep)}</div></div><div class="two" style="margin-top:12px"><button class="btn2" id="pp">Devis imprimable</button><button class="btn" id="ww">Envoyer sur WhatsApp</button></div>`}
+if(st<3)h+=`<div class="mu xs" id="bdn" style="margin-top:12px"></div>`;
+$("#dbody").innerHTML=h;mirror();upd()}
+function conf(){const F=S.f;if(!F.nom||!F.tel||!F.pm){$("#err").textContent="Nom, téléphone et permis requis.";return}
+const q=Q(),m=S.m,r={ref:"BGS-2026-"+(1000+Math.floor(Math.random()*9000)),mid:m.id,model:m.n,from:S.from,to:S.owf?$("#to").value:S.from,d1:dv("d1"),d2:dv("d2"),days:q.d,pr:S.pr,op:[...S.opts],pc:q.pi,owf:S.owf,mp:m.p,md:m.dep,bd:q,tot:q.tot,dep:q.dep,st:"En attente",cli:F.nom,tel:F.tel,pm:F.pm,vol:F.vol||"",rs:S.biz?F.rs||"":"",ice:S.biz?F.ice||"":"",bc:S.biz?F.bc||"":""};
+store.unshift({...r,tel:"",pm:"",vol:""});save();S.last=r;S.step=3;draw();mine();deliver(r).then(()=>{if(S.step==3&&S.last==r)draw()})}
+// mes réservations
+const stl=r=>{if(r.st!="Confirmé")return r.st;const n=L(new Date());return n>r.d2?"Terminé":n>=r.d1?"En cours":"Confirmé"},SC={"En attente":"a","Confirmé":"g","En cours":"bl","Terminé":"gy","Annulé":"r","Refusé":"r"};
+function mine(){$("#mine").innerHTML=store.map((r,i)=>{const s=stl(r),off=s=="Annulé"||s=="Refusé"||s=="Terminé";return `<div class="card pd"><div class="row sp"><b class="gold">${E(r.ref)}</b><span class="b ${SC[s]}">${s}</span></div>
+<div style="margin-top:4px"><b>${E(r.model)}</b>${r.mat?` • <span class="mu">Matricule ${E(r.mat)}</span>`:'<span class="mu xs"> • matricule communiqué à la remise</span>'}</div>
+<div class="mu xs" style="margin:6px 0 8px">${r.d1.replace("T"," ")} → ${r.d2.replace("T"," ")} (${r.days} j)<br>${r.from} → ${r.to}<br>Protection : ${PR[r.pr]||"-"}${r.op&&r.op.length?" • Options : "+r.op.map(k=>OP[k]?OP[k][0]:"").join(", "):""}${r.pc?" • Code "+E(r.pc):""}<br>Caution : ${M(r.dep)} • Total : <b>${M(r.tot)}</b>${r.note?`<br><span class="gold">${E(r.note)}</span>`:""}</div>
+<div class="row"><button class="btn2" data-a="rc:${i}">Devis / Reçu</button><button class="btn2" data-a="add:${i}" ${off?"disabled":""}>+1 jour</button><button class="btn2" data-a="can:${i}" ${off?"disabled":""}>Annuler</button></div></div>`}).join("")||'<div class="mu">Aucune réservation.</div>'}
+function receipt(r){const b=r.bd,a=AG,row=(l,n)=>`<tr><td>${l}</td><td class="n">${n}</td></tr>`;
+$("#pa").innerHTML=`<div class="tb row" style="max-width:780px;margin:0 auto 12px"><button class="btn" data-a="prt">Imprimer / Enregistrer en PDF</button><button class="btn2" data-a="rcx">Fermer</button></div><div class="doc">
+<div class="row sp" style="align-items:flex-start"><div><div class="serif" style="font-size:28px">${E(a.name)}</div><div class="xs">${E(a.addr)} • ${E(a.tel)}<br>ICE ${E(a.ice)} • RC ${E(a.rc)} • Patente ${E(a.pat)} • IF ${E(a.ifs)}</div></div><div style="text-align:right"><b style="font-size:18px">DEVIS PROFORMA</b><div class="xs">N° ${E(r.ref)}<br>${new Date().toLocaleDateString("fr-FR")}</div></div></div>
+<hr><div class="xs"><b>Client :</b> ${E(r.cli||"-")}${r.rs?" • "+E(r.rs)+" • ICE "+E(r.ice)+(r.bc?" • BC "+E(r.bc):""):""}<br><b>Véhicule :</b> ${E(r.model)} ${r.mat?"• Matricule "+E(r.mat):"(matricule communiqué à la remise)"}<br><b>Période :</b> ${r.d1.replace("T"," ")} → ${r.d2.replace("T"," ")} (${r.days} j) • <b>Trajet :</b> ${r.from} → ${r.to}</div>
+<table style="margin-top:12px"><tr><th>Désignation</th><th class="n">Montant (${cur})</th></tr>${row(`Tarif journalier ${M(b.rate)} × ${b.d} jour(s)`,M(b.base))}${b.da?row(`Remise durée -${Math.round(b.dp*100)}%`,"-"+M(b.da)):""}${row("Protection "+PR[r.pr],M(b.pt))}${b.os.map(o=>row(E(o[0]),M(o[1]))).join("")}${b.pd?row("Code promo "+E(b.pi),"-"+M(b.pd)):""}${b.ow?row("Frais de rapatriement (aller simple)",M(b.ow)):""}<tr><td><b>TOTAL</b></td><td class="n"><b>${M(r.tot)}</b></td></tr></table>
+<p class="xs"><b>Caution :</b> ${M(r.dep)}, bloquée à la remise du véhicule et restituée après contrôle au retour, hors dommages, franchise et frais éventuels. Km inclus selon le modèle ; carburant restitué au niveau de départ.</p>
+<p class="xs" style="border-top:1px solid #ccc;padding-top:8px">Document proforma non contractuel, valable 7 jours, sous réserve de disponibilité et de validation par l’agence.</p></div>`;$("#pa").classList.add("open");$("#pa").scrollTop=0}
+// WhatsApp, enveloppe chiffrée, livraison
+const wa=m=>window.open(`https://wa.me/${AG.wa}?text=${encodeURIComponent(m)}`,"_blank");
 const b6=u=>{let s="";const a=new Uint8Array(u);for(let i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)};
-// enveloppe scellée : ECDH éphémère + AES-GCM (seul le gérant peut lire) + preuve de travail anti-spam (16 bits)
 async function pack(r){const E_={name:"ECDH",namedCurve:"P-256"},te=new TextEncoder(),
-pl=JSON.stringify({ref:r.ref,ids:r.ids,d1:r.d1,d2:r.d2,from:r.from,to:r.to,car:r.car,tot:Math.round(r.tot),dep:Math.round(r.dep||0),cli:r.cli,tel:r.tel,pm:r.pm,vol:r.vol,rs:r.rs,ice:r.ice,bc:r.bc,ts:Date.now()}),
+pl=JSON.stringify({ref:r.ref,mid:r.mid,model:r.model,from:r.from,to:r.to,d1:r.d1,d2:r.d2,days:r.days,tot:Math.round(r.tot),dep:Math.round(r.dep||0),cli:r.cli,tel:r.tel,pm:r.pm,vol:r.vol,rs:r.rs,ice:r.ice,bc:r.bc,pr:r.pr,op:r.op,pc:r.pc,ts:Date.now()}),
 pk=await crypto.subtle.importKey("jwk",AGENCE.e,E_,false,[]),ep=await crypto.subtle.generateKey(E_,true,["deriveKey"]),
 ak=await crypto.subtle.deriveKey({name:"ECDH",public:pk},ep.privateKey,{name:"AES-GCM",length:256},false,["encrypt"]),iv=crypto.getRandomValues(new Uint8Array(12)),
 ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},ak,te.encode(pl)),base=b6(await crypto.subtle.exportKey("raw",ep.publicKey))+"."+b6(iv)+"."+b6(ct);
 for(let n=0;;n++){const h=new Uint8Array(await crypto.subtle.digest("SHA-256",te.encode(base+"."+n)));if(!h[0]&&!h[1])return "BGS1."+base+"."+n}}
 async function deliver(r){if(!AGENCE||!AGENCE.e||!AGENCE.t)return;try{r.env=await pack(r);r.sent=(await fetch("https://ntfy.sh/"+AGENCE.t,{method:"POST",body:r.env})).ok}catch(e){r.sent=false}}
-function fleet(){}
+// événements
+$("#bar").addEventListener("input",ev=>{sync(ev.target.id);grid()});
+$("#bar").addEventListener("change",ev=>{if(ev.target.id=="ow")$("#to").disabled=!ev.target.checked;sync(ev.target.id);grid()});
+document.addEventListener("click",ev=>{const t=ev.target.closest("[data-a]");
+if(t){const[a,x]=t.dataset.a.split(":");
+if(a=="tab"){$$(".tab").forEach(e=>e.classList.toggle("on",e==t));$("#v-book").hidden=x!="book";$("#v-mine").hidden=x!="mine";if(x=="mine")mine();scrollTo(0,0)}
+else if(a=="res"){const m=D.models.find(m=>m.id==x);if(m)open_(m)}
+else if(a=="reset"){$("#q").value="";$("#cat").value="";$("#from").value="";$("#onlyav").checked=true;grid()}
+else if(a=="pr"){S.pr=+x;draw()}else if(a=="bz"){S.biz=x=="1";draw()}
+else if(a=="prt")window.print();else if(a=="rcx")$("#pa").classList.remove("open");
+else if(a=="rc"){const r=store[x];if(r){if(!r.bd)r.bd=price({p:r.mp,dep:r.md},r.days,r.pr,r.op||[],r.pc,r.owf);receipt(r)}}
+else if(a=="add"){const r=store[x],d=r.days+1,e=new Date(r.d2);e.setDate(e.getDate()+1);r.d2=L(e);r.days=d;r.bd=price({p:r.mp,dep:r.md},d,r.pr,r.op||[],r.pc,r.owf);r.tot=r.bd.tot;r.note="Prolongation demandée à l’agence";save();mine();wa(`Bonjour BGS Cars, je souhaite prolonger d’un jour la réservation ${r.ref}. Nouveau retour : ${r.d2.replace("T"," ")}.`)}
+else if(a=="can"){const r=store[x];if(window.confirm("Annuler cette réservation ?")){r.st="Annulé";save();mine();wa(`Bonjour BGS Cars, je souhaite annuler la réservation ${r.ref}.`)}}}
+const id=ev.target.id;
+if(id=="dx")$("#drawer").classList.remove("open");
+if(id=="nx"){if(S.step==1){S.step=2;draw()}else if(S.step==2)conf();else $("#drawer").classList.remove("open")}
+if(id=="bk"){S.step=1;draw()}
+if(id=="pp")receipt(S.last);
+if(id=="ww"){const x=S.last;(async()=>{const e=x.env||(AGENCE&&AGENCE.e?await pack(x):"");wa(`Bonjour BGS Cars, demande de réservation ${x.ref} : ${x.model}, ${x.d1.replace("T"," ")} → ${x.d2.replace("T"," ")}, total ${M(x.tot)}. Merci de confirmer.${e?"\n\nCode dossier chiffré (ne pas modifier) :\n"+e:""}`)})()}
+if(id=="fw")wa("Bonjour BGS Cars, j’ai besoin d’assistance.")});
+document.addEventListener("change",ev=>{const t=ev.target;if(t.dataset.o){S.opts=t.checked?[...S.opts,t.dataset.o]:S.opts.filter(x=>x!=t.dataset.o);draw()}});
+document.addEventListener("input",ev=>{const t=ev.target;if(t.dataset.f)S.f[t.dataset.f]=t.value;if(t.id=="pro"){S.promo=t.value;upd()}if(t.dataset.b){$("#"+t.dataset.b).value=t.value;sync(t.dataset.b);mirror();grid();upd()}});
+$("#cur").onchange=ev=>{cur=ev.target.value;grid();mine();if($("#drawer").classList.contains("open"))draw()};
+// planning signé de l’agence
 const nt=m=>{$("#nt").textContent=m};
-(async()=>{
-if(!AGENCE){nt("Mode démonstration : disponibilités non reliées au planning de l’agence.");return}
+async function load(){if(!AGENCE){nt("Mode démonstration : disponibilités non reliées au planning de l’agence.");return}
 try{const j=await(await fetch(FLEET_URL+"?t="+Date.now(),{cache:"no-store"})).json(),
-k=await crypto.subtle.importKey("jwk",AGENCE.s,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]),
-sg=Uint8Array.from(atob(j.sig),c=>c.charCodeAt(0));
+k=await crypto.subtle.importKey("jwk",AGENCE.s,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]),sg=Uint8Array.from(atob(j.sig),c=>c.charCodeAt(0));
 if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,sg,new TextEncoder().encode(j.payload)))throw 1;
-const p=JSON.parse(j.payload);if(p.seq<+ld("bgs_seq",0)||Date.now()>p.exp)throw 2;
-sv("bgs_seq",p.seq);PUB=p;store.forEach(r=>{if(r.st=="En attente"&&(p.ok||[]).includes(r.ref))r.st="Confirmé";if((p.no||[]).includes(r.ref)&&r.st!="Annulé")r.st="Refusé"});save();C.forEach(c=>{if(p.prices&&p.prices[c.id])c.p=p.prices[c.id]});if(p.promo)CFG=p.promo;grid()}
-catch(e){nt("Disponibilités à confirmer par WhatsApp (planning de l’agence indisponible ou non vérifié).")}})();
+const p=JSON.parse(j.payload);if(p.seq<+ld("bgs_seq",0)||Date.now()>p.exp)throw 2;sv("bgs_seq",p.seq);
+if(p.models&&p.units)D={models:p.models,units:p.units,promos:p.promos||[],ok:p.ok||{},no:p.no||[]};if(p.ag)AG={...AG,...p.ag};
+const okm=Array.isArray(D.ok)?Object.fromEntries(D.ok.map(x=>[x,""])):D.ok;
+store.forEach(r=>{if(r.ref in okm){if(r.st=="En attente")r.st="Confirmé";if(okm[r.ref])r.mat=okm[r.ref]}else if(D.no.includes(r.ref)&&r.st!="Annulé"&&r.st!="Refusé")r.st=r.st=="En attente"?"Refusé":"Annulé"});save();nt("");grid();mine()}
+catch(e){nt("Disponibilités à confirmer par WhatsApp (planning de l’agence indisponible ou non vérifié).")}}
+load();setInterval(load,3e5);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 grid();
 })();
 </script></body></html>
